@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FloorPlan from '../components/FloorPlan.astro';
 
 const houseFeatures = [
   { title: 'Kitchen', img: '/images/Kitchen.jpeg', copy: 'A double oven and a run of counter space built for real cooking, opening directly onto the covered dining patio so nothing gets cold, or lonely, on the way to the table.' },
@@ -131,6 +132,16 @@ const gardenResidencePhotos = [
           <li>Electronic gates &amp; alarm system</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-sand floor-plan-section" id="floor-plan">
+    <div class="wrap">
+      <p class="eyebrow">Floor plan</p>
+      <h2>How it all fits together</h2>
+      <div class="divider"></div>
+      <p class="lede">The main house and the Garden Residence sit either side of the pool, so the two halves of a larger group can keep their own pace and still meet on the sun deck.</p>
+      <FloorPlan />
     </div>
   </section>
 

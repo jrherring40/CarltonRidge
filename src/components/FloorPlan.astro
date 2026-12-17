@@ -1,0 +1,40 @@
+---
+// Indicative floor plan of the whole estate (main house, pool, Garden Residence).
+// Source: CubiCasa scan, restyled to the site palette and relabelled with the
+// room names used in the site copy. Edit labels directly in src/assets/floor-plan.svg
+// (search for the room name inside the <g id="labels"> block).
+import planSvg from '../assets/floor-plan.svg?raw';
+import planUrl from '../assets/floor-plan.svg?url';
+---
+<figure class="floor-plan">
+  <div class="floor-plan__frame" tabindex="0" aria-label="Floor plan, scroll sideways on small screens">
+    <div class="floor-plan__canvas" set:html={planSvg} />
+  </div>
+  <figcaption class="floor-plan__caption">
+    <span class="floor-plan__hint">Swipe sideways to see the whole plan.</span>
+    <a href={planUrl} target="_blank" rel="noopener" class="floor-plan__link">Open full-size plan</a>
+  </figcaption>
+</figure>
+
+<style>
+  .floor-plan { margin: 2.5rem 0 0; }
+  .floor-plan__frame {
+    background: var(--white);
+    border: 1px solid rgba(22, 38, 58, 0.08);
+    padding: clamp(0.75rem, 2.5vw, 2rem);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .floor-plan__frame:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  /* Labels need roughly 720px of width to stay legible; below that the plan scrolls sideways. */
+  .floor-plan__canvas { min-width: 720px; }
+  .floor-plan__canvas :global(svg) { display: block; width: 100%; height: auto; }
+  .floor-plan__caption {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+    margin-top: 0.8rem; font-size: 0.85rem; color: var(--navy-soft);
+  }
+  .floor-plan__hint { visibility: hidden; }
+  @media (max-width: 800px) { .floor-plan__hint { visibility: visible; } }
+  .floor-plan__link { color: var(--gold); font-weight: 500; letter-spacing: 0.04em; border-bottom: 1px solid currentColor; }
+  .floor-plan__link:hover { color: var(--navy); }
+</style>
