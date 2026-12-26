@@ -18,7 +18,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const pageTitle = title.includes('Carlton Ridge Villa') ? title : `${title} · Carlton Ridge Villa`;
+const pageTitle = title.includes('Carlton Ridge') ? title : `${title} · Carlton Ridge`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 
@@ -30,7 +30,7 @@ const graph: Record<string, unknown>[] = [
     '@type': 'WebSite',
     '@id': `${siteURL}#website`,
     url: siteURL,
-    name: 'Carlton Ridge Villa',
+    name: 'Carlton Ridge',
     inLanguage: 'en',
     publisher: { '@id': `${siteURL}#property` },
   },
